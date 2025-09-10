@@ -26,7 +26,7 @@ app.use(express.json());
 
 // An example of a real connection string looks like this:
 // 'mongodb+srv://Ims_user:YourNewPassword@cluster0.abcde.mongodb.net/todosDB?retryWrites=true&w=majority'
-const dbURI = 'mongodb+srv://lms_user:J%40G%40deesh111@cluster0.d3rvb.mongodb.net/todosDB?retryWrites=true&w=majority&appName=Cluster0';
+const dbURI = process.env.MONGODB_URI || 'mongodb+srv://lms_user:J%40G%40deesh111@cluster0.d3rvb.mongodb.net/todosDB?retryWrites=true&w=majority&appName=Cluster0';
 mongoose.connect(dbURI)
     .then(() => console.log('>>> MongoDB connection established successfully <<<'))
     .catch(err => console.error('!!! MongoDB connection error:', err));
